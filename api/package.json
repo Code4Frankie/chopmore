@@ -1,0 +1,42 @@
+{
+  "name": "chopmore-api",
+  "version": "0.9.0",
+  "private": true,
+  "description": "ChopMore API: multi-tenant food marketplace",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.js",
+    "make-admin": "node --env-file-if-exists=.env scripts/makeAdmin.js",
+    "set-owner": "node --env-file-if-exists=.env scripts/setOwner.js",
+    "docs": "node scripts/writeDocs.js",
+    "seed": "node --env-file-if-exists=.env scripts/seed.js",
+    "seed:clear": "node --env-file-if-exists=.env scripts/seed.js --clear",
+    "lint": "eslint .",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "dependencies": {
+    "cors": "2.8.6",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "joi": "18.2.9",
+    "jose": "6.3.1",
+    "mongoose": "9.13.6"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "jest": "30.5.2",
+    "supertest": "7.3.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {},
+    "testTimeout": 30000,
+    "testMatch": ["**/tests/**/*.test.js"]
+  }
+}

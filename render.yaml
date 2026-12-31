@@ -1,0 +1,53 @@
+# Render reads this file when you create a Blueprint. Nothing is created until you do that.
+services:
+  - type: web
+    name: chopmore-api
+    runtime: node
+    # The free plan sleeps when idle. Choose a paid plan before real customers order.
+    plan: free
+    region: frankfurt
+    rootDir: api
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /health
+    # Deploy only after the GitHub checks pass.
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DEMO_MODE
+        value: "false"
+      - key: LOG_LEVEL
+        value: info
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "600"
+      # Probably too low. Check it after the first deploy. See DEPLOY.md, "Check the proxy setting".
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      # Render makes this one itself.
+      - key: JWT_SECRET
+        generateValue: true
+      # off until your own accounts are ready: termii, paystack
+      - key: SMS_PROVIDER
+        value: "off"
+      - key: PAYMENT_PROVIDER
+        value: "off"
+      # Render asks you for these in its own dashboard. Never write them here.
+      - key: TERMII_API_KEY
+        sync: false
+      - key: TERMII_BASE_URL
+        sync: false
+      - key: TERMII_SENDER
+        sync: false
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: PAYSTACK_WEBHOOK_SECRET
+        sync: false
+      - key: PAYMENT_RECEIPT_EMAIL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
